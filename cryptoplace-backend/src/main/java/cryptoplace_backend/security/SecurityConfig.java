@@ -3,17 +3,11 @@ package cryptoplace_backend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.http.HttpMethod;
-
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.Customizer;
-
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import org.springframework.security.web.SecurityFilterChain;
-
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -40,7 +34,6 @@ public class SecurityConfig {
                 )
 
                 .httpBasic(basic -> basic.disable())
-
                 .formLogin(form -> form.disable())
 
                 .authorizeHttpRequests(auth -> auth
@@ -48,13 +41,16 @@ public class SecurityConfig {
                         // Allow CORS preflight requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
+                        // Allow root URL
+                        .requestMatchers("/").permitAll()
+
                         // Public authentication endpoints
                         .requestMatchers("/api/auth/**").permitAll()
 
                         // Public cryptocurrency endpoints
                         .requestMatchers("/api/coins/**").permitAll()
 
-                        // Other endpoints require authentication
+                        // All other endpoints require authentication
                         .anyRequest().authenticated()
                 );
 
@@ -67,8 +63,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173" ,
-                        "https://crypto-front-beta.vercel.app/")
+                List.of(
+                        "http://localhost:5173",
+                        "https://crypto-front-beta.vercel.app"
+                )
         );
 
         configuration.setAllowedMethods(
@@ -83,7 +81,6 @@ public class SecurityConfig {
         );
 
         configuration.setAllowedHeaders(List.of("*"));
-
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
