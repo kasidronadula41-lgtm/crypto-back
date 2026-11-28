@@ -4,7 +4,6 @@ import cryptoplace_backend.dto.LoginRequest;
 import cryptoplace_backend.dto.RegisterRequest;
 import cryptoplace_backend.entity.User;
 import cryptoplace_backend.repository.UserRepository;
-import cryptoplace_backend.security.JwtUtil;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,12 +19,9 @@ public class AuthService {
     private UserRepository userRepository;
 
     @Autowired
-    private JwtUtil jwtUtil;
-
-    @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public String register(RegisterRequest request){
+    public String register(RegisterRequest request) {
 
         User user = new User();
 
@@ -38,15 +34,15 @@ public class AuthService {
         return "User Registered Successfully";
     }
 
-    public String login(LoginRequest request){
+    public String login(LoginRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("User Not Found"));
 
-        if(!passwordEncoder.matches(request.getPassword(), user.getPassword())){
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new RuntimeException("Invalid Password");
         }
 
-        return jwtUtil.generateToken(user.getEmail());
+        return "Login Successful";
     }
 }
