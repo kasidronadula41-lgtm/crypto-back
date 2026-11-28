@@ -43,7 +43,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "https://crypto-front-beta.vercel.app"
+                "https://crypto-front-roan.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(
